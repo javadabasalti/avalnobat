@@ -3,6 +3,7 @@
         {
             "name": "media",
             "mountTo": "doctor_photos"
+          
         }
     ]
 }

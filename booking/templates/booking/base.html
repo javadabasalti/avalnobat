@@ -37,7 +37,7 @@
 
         @font-face {
             font-family: 'Vazirmatn';
-            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-Regular.woff2') format('woff2');
+            src: format('woff2');
             font-weight: normal;
             font-style: normal;
         }
@@ -614,7 +614,8 @@
         }
     </style>
     <!-- Font Awesome CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!--javad <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
+    <link rel="stylesheet"  href="{% static 'booking/css/custom.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
 
@@ -754,7 +755,7 @@
          
         </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.js"></script>
+   <!--javad <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.js"></script> -->
     <script src="{% static 'booking/custom_jalali.js' %}"></script>
 
     <script>

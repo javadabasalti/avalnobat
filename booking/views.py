@@ -725,7 +725,7 @@ def daily_patients(request, date=None):
     AppointmentFormSet = modelformset_factory(Appointment, form=AppointmentUpdateForm, extra=0)
 
     queryset = Appointment.objects.filter(
-        doctor=doctor_profile, appointment_datetime__date=current_date,   status__in=[1, 2]
+        doctor=doctor_profile, appointment_datetime__date=current_date,   status__in=[1, 2,4]
     ).order_by('appointment_datetime')
 
     if request.method == 'POST':
