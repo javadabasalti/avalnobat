@@ -4,27 +4,163 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="اول نوبت دات‌آی‌آر | سایت نوبت‌دهی پزشکان">
-    <meta name="description" content="اول نوبت دات‌آی‌آر مرجع نوبت‌دهی پزشکان کشور است که به شما امکان می‌دهد تا بتوانید به‌راحتی پزشک مورد نظر را انتخاب کرده و وقت ویزیت دریافت نمایید. این پلتفرم برای پزشکان رایگان است و 50% درآمد نوبت‌دهی را به منشی به صورت ماهیانه پرداخت می‌کند. همچنین، خدمات حسابداری رایگان برای مطب‌ها ارائه می‌دهد، شامل ثبت هزینه‌های روزانه، دریافت و پرداخت‌های منشی و تراز درآمد به تفکیک بیمه‌ها.">
-    <meta property="og:description" content="اول نوبت دات‌آی‌آر، بهترین راهکار برای نوبت‌دهی و حسابداری مطب با امکاناتی چون ثبت دستی نوبت، فعال و غیر فعال کردن ساعت‌های نوبت و صورت هزینه‌های سالانه مطب به تفکیک هزینه.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    
+    <!-- تگ‌های سئو (SEO) -->
+    <title>{% block title %}اول نوبت | سامانه هوشمند نوبت‌دهی پزشکان{% endblock %}</title>
+    <meta name="description" content="اول نوبت (AvalNobat) اولین و بزرگترین سامانه جامع نوبت‌دهی آنلاین پزشکان در ایران. جستجوی هوشمند پزشک، دریافت نوبت فوری و مشاوره آنلاین.">
+    <meta name="keywords" content="اول نوبت, avalnobat, نوبت دهی پزشکان, وقت دکتر, نوبت پزشک, سامانه نوبت دهی, گرفتن نوبت دکتر">
+    <meta name="author" content="AvalNobat">
+    <meta name="copyright" content="AvalNobat">
+    
+    <!-- تگ‌های Open Graph برای شبکه‌های اجتماعی -->
+    <meta property="og:title" content="{% block og_title %}اول نوبت | سامانه نوبت‌دهی هوشمند پزشکان{% endblock %}">
+    <meta property="og:site_name" content="اول نوبت - AvalNobat">
     <meta property="og:url" content="https://avalnobat.ir/">
-  
-    <title>{% block title %}AvalNobat{% endblock %}</title>
-    {% block meta_tags %}{% endblock %}
+    <meta property="og:description" content="اول نوبت (AvalNobat) اولین و بزرگترین سامانه جامع نوبت‌دهی آنلاین پزشکان در ایران. جستجوی هوشمند پزشک، دریافت نوبت فوری و مشاوره آنلاین.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://avalnobat.ir/media/avalnobat.png">
+    <meta property="og:image:alt" content="لوگوی اول نوبت">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <!-- تگ‌های Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="اول نوبت | سامانه نوبت‌دهی هوشمند پزشکان">
+    <meta name="twitter:description" content="اول نوبت (AvalNobat) اولین و بزرگترین سامانه جامع نوبت‌دهی آنلاین پزشکان در ایران.">
+    <meta name="twitter:image" content="https://avalnobat.ir/media/avalnobat.png">
+    
+    <!-- تگ‌های Geo Location -->
+    <meta name="geo.region" content="IR">
+    <meta name="geo.placename" content="Mashhad, Iran">
+    <meta name="geo.position" content="36.293963;59.577946">
+    <meta name="ICBM" content="36.293963, 59.577946">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://avalnobat.ir/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/media/avalnobat.png">
+    <link rel="apple-touch-icon" href="/media/avalnobat.png">
+    
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "MedicalBusiness",
       "name": "اول نوبت",
+      "alternateName": "AvalNobat",
+      "url": "https://avalnobat.ir",
+      "logo": "https://avalnobat.ir/media/avalnobat.png",
+      "description": "اولین و بزرگترین سامانه جامع نوبت‌دهی آنلاین پزشکان در ایران",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Mashhad",
+        "addressCountry": "IR"
+      },
       "geo": {
         "@type": "GeoCoordinates",
         "latitude": "36.29396337303069",
         "longitude": "59.57794602681534"
+      },
+      "sameAs": [
+        "https://www.instagram.com/avalnobat/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+989115110677",
+        "contactType": "customer service",
+        "availableLanguage": ["Persian"]
       }
     }
     </script>
+    
+    {% block meta_tags %}{% endblock %}
+    
     <style>
+        /* ========================================
+           آیکون‌های SVG جایگزین Font Awesome
+        ======================================== */
+        .icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            vertical-align: middle;
+            margin: 0 4px;
+        }
+        
+        .icon-home {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 576 512'%3E%3Cpath d='M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.1-.2 4.3-.5 6.3V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z'/%3E%3C/svg%3E");
+        }
+        
+        .icon-user {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 448 512'%3E%3Cpath d='M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z'/%3E%3C/svg%3E");
+        }
+        
+        .icon-calendar {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 448 512'%3E%3Cpath d='M152 24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H64C28.7 64 0 92.7 0 128v16 48V448c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V192 144 128c0-35.3-28.7-64-64-64H344V24c0-13.3-10.7-24-24-24s-24 10.7-24 24V64H152V24zM48 192H400V448c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V192z'/%3E%3C/svg%3E");
+        }
+        
+        .icon-phone {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 512 512'%3E%3Cpath d='M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z'/%3E%3C/svg%3E");
+        }
+        
+        .icon-envelope {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23333' viewBox='0 0 512 512'%3E%3Cpath d='M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z'/%3E%3C/svg%3E");
+        }
+        
+        /* آیکون چپ و راست با CSS */
+        .chevron-right {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 8px solid #333;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+
+        .chevron-left {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-right: 8px solid #333;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        
+        .chevron-up {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid #333;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        
+        .chevron-down {
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #333;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        
+        /* ========================================
+           استایل‌های اصلی
+        ======================================== */
         :root {
             --primary-color: #49c2b7;
             --secondary-color: #6c757d;
@@ -35,13 +171,7 @@
             --font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        @font-face {
-            font-family: 'Vazirmatn';
-            src: format('woff2');
-            font-weight: normal;
-            font-style: normal;
-        }
-
+      
         body {
             font-family: var(--font-family);
             margin: 0;
@@ -58,19 +188,19 @@
             padding: 1rem 2rem;
             border-bottom: 1px solid var(--border-color);
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            display: flex; /* اضافه کردن flex برای تراز کردن */
-            justify-content: center; /* مرکز کردن محتوا */
-            align-items: center; /* مرکز کردن عمودی */
+            display: flex;
+            justify-content: center;
+            align-items: center;
             background-color: #0f978b;
         }
 
         header nav {
             display: flex;
-            flex-direction: column; /* تنظیم به صورت ستونی */
+            flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 1200px; /* Match main-content width */
-            margin: 0 auto; /* Center the nav */
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         header .nav-items {
@@ -78,7 +208,7 @@
             align-items: center;
             justify-content: space-between;
             width: 100%;
-            margin-bottom: 10px; /* فاصله بین ردیف‌ها */
+            margin-bottom: 10px;
         }
 
         header .logo {
@@ -96,18 +226,17 @@
 
         header .logo .icon {
             margin-left: 10px;
-            color: #ff6f61; /* رنگ برای آیکن */
+            color: #ff6f61;
         }
 
         .date-navigation {
             display: flex;
             align-items: center;
-            gap: 15px; /* فاصله بین دکمه‌ها */
+            gap: 15px;
         }
 
         header nav a,
         header nav .nav-item {
-            /*margin-left: 20px; *1/* فاصله بین آیکن‌ها */
             text-decoration: none;
             color: var(--secondary-color);
             font-weight: 300;
@@ -143,9 +272,9 @@
         .icon-links {
             display: flex;
             align-items: center;
-            justify-content: center; /* مرکز کردن آیکن ها */
-            gap: 15px; /* فاصله بین آیکن‌ها */
-            flex-wrap: wrap; /* برای چند خطی شدن در صورت نیاز */
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
         }
 
         .dropdown {
@@ -212,28 +341,15 @@
             width: 100%;
         }
 
-        h1,
-        h2,
-        h3 {
+        h1, h2, h3 {
             color: var(--dark-gray);
-        }
-
-        @media (max-width: 768px) {
-            .nav-items {
-                flex-direction: column; /* برای نمایش بهتر در دستگاه‌های کوچک */
-                align-items: center; /* مرکز کردن ردیف اول */
-            }
-
-            header {
-                padding: 0;
-            }
         }
 
         /* Table Styles */
         .report-table {
             width: 100%;
             max-width: 100%;
-            margin: 2rem auto;
+            margin: 0rem auto;
             border-collapse: collapse;
             background-color: var(--white);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
@@ -370,112 +486,131 @@
         .tabs-container {
             display: flex;
             border-bottom: 1px solid var(--border-color);
-            margin-bottom: 1.5rem;
+            margin-bottom: 0rem;
         }
+        
         .tab-link {
             padding: 1rem 1.5rem;
             text-decoration: none;
             color: var(--secondary-color);
             border-bottom: 3px solid transparent;
-            margin-bottom: -1px; /* Aligns the bottom border with the container's border */
+            margin-bottom: -1px;
             transition: all 0.3s ease;
         }
+        
         .tab-link:hover {
             color: var(--primary-color);
             background-color: #e9ecef;
         }
+        
         .tab-link.active {
             color: var(--primary-color);
             border-bottom-color: var(--primary-color);
             font-weight: 600;
         }
-        .tab-link:nth-child(1).active { border-bottom-color: #4CAF50; color: #4CAF50; } /* Green for Daily */
-        .tab-link:nth-child(2).active { border-bottom-color: #FFC107; color: #FFC107; } /* Yellow for Monthly */
-        .tab-link:nth-child(3).active { border-bottom-color: #F44336; color: #F44336; } /* Red for Yearly */
+        
+        .tab-link:nth-child(1).active { border-bottom-color: #4CAF50; color: #4CAF50; }
+        .tab-link:nth-child(2).active { border-bottom-color: #FFC107; color: #FFC107; }
+        .tab-link:nth-child(3).active { border-bottom-color: #F44336; color: #F44336; }
 
+        /* Responsive */
         @media (max-width: 768px) {
+            .nav-items {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            header {
+                padding: 0;
+            }
+            
             .report-table thead {
                 display: none;
             }
+            
             .report-table, .report-table tbody, .report-table tr, .report-table td {
                 display: block;
                 width: 100%;
             }
+            
             .report-table tr {
                 margin-bottom: 15px;
                 border: 1px solid var(--border-color);
                 border-radius: 8px;
             }
+            
             .report-table td {
-                text-align: right; /* RTL support */
-                padding-right: 50%; /* RTL support */
+                text-align: right;
+                padding-right: 50%;
                 padding-left: 0;
                 position: relative;
                 border-bottom: none;
             }
+            
             .report-table td::before {
                 content: attr(data-label);
                 position: absolute;
-                right: 10px; /* RTL support */
+                right: 10px;
                 left: auto;
                 width: 45%;
-                padding-left: 10px; /* RTL support */
+                padding-left: 10px;
                 padding-right: 0;
                 font-weight: 600;
                 text-align: right;
             }
+            
             .report-table td input,
             .report-table td select {
                 position: relative;
                 z-index: 2;
             }
         }
+        
         .elegant-title {
-    color:#977a23;
-    background: linear-gradient(135deg, #fff, #fff);
-    font-size: 1.6rem;
-    font-weight: 600;
-    padding: 0.7rem 1.5rem;
-    border-radius: 10px;
-    display: block; /* تغییر از inline-block به block */
-    width: 100%; /* عرض کامل */
-    text-align: center; /* متن در وسط */
-    margin-bottom: 1.2rem;
-    box-shadow: 
-        0 3px 12px rgba(255, 107, 53, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    position: relative;
-    overflow: hidden;
-    letter-spacing: -0.2px;
-    box-sizing: border-box; /* برای محاسبه صحیح padding و width */
-}
+            color: #977a23;
+            background: linear-gradient(135deg, #fff, #fff);
+            font-size: 1.6rem;
+            font-weight: 600;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 3px 12px rgba(255, 107, 53, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: -0.2px;
+            box-sizing: border-box;
+        }
 
-.elegant-title::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s ease;
-}
+        .elegant-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
 
-.elegant-title:hover::before {
-    left: 100%;
-}
+        .elegant-title:hover::before {
+            left: 100%;
+        }
 
-.home-icon-link {
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.5rem;
-    color: #49c2b7;
-}
+        .home-icon-link {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: #49c2b7;
+        }
 
-.studi_pre_footer {
+        /* Footer Styles */
+        .studi_pre_footer {
             width: 100%;
             margin-top: auto;
         }
@@ -499,37 +634,23 @@
             margin: 0;
         }
         
-        .parallax1 > use {
-            animation: move-forever1 12s linear infinite;
-        }
-        
-        .parallax2 > use {
-            animation: move-forever2 10s linear infinite;
-        }
-        
-        .parallax3 > use {
-            animation: move-forever3 8s linear infinite;
-        }
-        
-        .parallax4 > use {
-            animation: move-forever4 6s linear infinite;
-        }
+        .parallax1 > use { animation: move-forever1 12s linear infinite; }
+        .parallax2 > use { animation: move-forever2 10s linear infinite; }
+        .parallax3 > use { animation: move-forever3 8s linear infinite; }
+        .parallax4 > use { animation: move-forever4 6s linear infinite; }
         
         @keyframes move-forever1 {
             0% { transform: translate(85px, 0%); }
             100% { transform: translate(-90px, 0%); }
         }
-        
         @keyframes move-forever2 {
             0% { transform: translate(-90px, 0%); }
             100% { transform: translate(85px, 0%); }
         }
-        
         @keyframes move-forever3 {
             0% { transform: translate(85px, 0%); }
             100% { transform: translate(-90px, 0%); }
         }
-        
         @keyframes move-forever4 {
             0% { transform: translate(-90px, 0%); }
             100% { transform: translate(85px, 0%); }
@@ -539,22 +660,24 @@
             display: inline-block;
             font-size: 0;
         }
+        
         .rating > input {
             display: none;
         }
+        
         .rating > label {
             float: right;
             cursor: pointer;
             color: #ccc;
             font-size: 2rem;
         }
+        
         .rating > input:checked ~ label,
         .rating:not(:checked) > label:hover,
         .rating:not(:checked) > label:hover ~ label {
             color: #f7d106;
         }
 
-        /* استایل فوتر */
         footer {
             background-color: #49c2b7;
             color: white;
@@ -567,6 +690,9 @@
             flex-wrap: wrap;
             justify-content: space-between;
             gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
         
         .footer-section {
@@ -581,6 +707,7 @@
         
         .footer-section ul {
             list-style: none;
+            padding: 0;
         }
         
         .footer-section ul li {
@@ -598,9 +725,10 @@
             text-decoration: underline;
         }
         
-      @media (max-width: 768px) {
+        @media (max-width: 768px) {
             .footer-content {
                 flex-direction: column;
+                text-align: center;
             }
             
             header h1 {
@@ -611,11 +739,15 @@
                 flex-direction: column;
                 width: 90%;
             }
+            
+            .elegant-title {
+                font-size: 1.2rem;
+                padding: 0.5rem 1rem;
+            }
         }
     </style>
-    <!-- Font Awesome CDN -->
-  <!--javad <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
-    <link rel="stylesheet"  href="{% static 'booking/css/custom.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'booking/css/custom.css' %}">
     {% block extra_head %}{% endblock %}
 </head>
 
@@ -623,69 +755,87 @@
 
     <header>
         <nav>
-      
-
             {% if user.user_type == 'DOCTOR' or user.user_type == 'SECRETARY' %}
-                <div style="width: 100%;display: flex"  class="icon-links">
-                    <div>
-                    <a href="{% url 'booking:doctor_list' %}" title="صفحه اصلی">
-                        <img src="/media/avalnobat.png" style="padding: 0;width: 70%; height: auto;" alt="avalnobat-icon">
-                    </a>
-                    </div>
-                    <div style="margin-right:auto; ">
-                        <a id="daily-patients-link" href="{% url 'booking:daily_patients' %}" title="لیست بیماران روزانه" >
-                            <img src="/media/entezar.png" style="display: block; width: 100%; height: auto; border-radius: 5px;margin: left 5px;;" alt="avalnobat-icon">
+           <!-- این کد را در بخش <header> و در کنار آیکن‌های دیگر اضافه کنید -->
+
+{% if user.user_type == 'DOCTOR' or user.user_type == 'SECRETARY' %}
+    <div style="width: 100%; display: flex;" class="icon-links">
+        <div>
+            <a href="{% url 'booking:doctor_list' %}" title="صفحه اصلی اول نوبت">
+                <img src="/media/avalnobat.png" style="padding: 0; width: 70%; height: auto;" alt="لوگوی اول نوبت - سامانه نوبت دهی پزشکان">
+            </a>
+        </div>
+        
+        <div style="margin-right: auto; display: flex; align-items: center; gap: 10px;">
+            
+            <!-- ======================================== -->
+            <!-- آیکن وضعیت اینترنت (جدید) -->
+            <!-- ======================================== -->
+            <div id="header-internet-status" style="
+                display: flex;
+                align-items: center;
+                background: rgba(255,255,255,0.2);
+                padding: 5px 12px;
+                border-radius: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            " title="وضعیت اتصال به اینترنت - برای بررسی کلیک کنید">
+                <span id="header-status-icon" style="font-size: 18px;">🟢</span>
+                <span id="header-status-text" style="font-size: 12px; font-weight: 500;"></span>
+            </div>
+            
+            <a id="daily-patients-link" href="{% url 'booking:daily_patients' %}" title="لیست بیماران روزانه">
+                <img src="/media/entezar.png" style="display: block; width: 100%; height: auto; border-radius: 5px;" alt="لیست بیماران">
+            </a>
+            
+            <a id="secretary-payments-link" href="{% url 'booking:secretary_payments' %}" title="پرداخت‌های منشی">
+                <img src="/media/mali.png" style="display: block; width: 100%; height: auto; border-radius: 5px;" alt="پرداخت‌های منشی">
+            </a>
+            
+            <div class="dropdown" style="margin-left: 10px;">
+                <span class="dropbtn nav-item">
+                    <img src="/media/doctor.png" style="display: block; width: 100%; height: auto; border-radius: 5px;" alt="پنل پزشک">
+                </span>
+                <div class="dropdown-content">
+                    {% if user.user_type == 'DOCTOR' %}
+                        <a href="{% url 'booking:doctor_dashboard' %}">مدیریت برنامه کاری</a>
+                        <a href="{% url 'booking:edit_profile' %}">ویرایش پروفایل پزشک</a>
+                        <a href="{% url 'booking:financial_report' %}">گزارش مالی</a>
+                    {% endif %}
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">خروج</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+            {% else %}
+                <div style="width: 100%; display: flex;">
+                    <div style="margin-right: 20px">
+                        <a href="{% url 'booking:doctor_list' %}" title="صفحه اصلی اول نوبت">
+                            <img src="/media/avalnobat.png" style="padding: 0;" alt="لوگوی اول نوبت">
                         </a>
-
-                    <a id="secretary-payments-link" href="{% url 'booking:secretary_payments' %}" title="پرداخت‌های منشی" >
-                        <img src="/media/mali.png" style="display: block; width: 100%; height: auto; border-radius: 5px; margin: left 5px;" alt="avalnobat-icon">
-                    </a>
-
-                    <div class="dropdown" style="margin-left:10px;">
+                    </div>
+                    <div class="dropdown" style="margin-right: auto; margin-left: 15px">
                         <span class="dropbtn nav-item">
-                            <img src="/media/doctor.png" style="display: block; width: 100%; height: auto; border-radius: 5px;" alt="avalnobat-icon">
+                            <img src="/media/doctor.png" style="padding: 0;" alt="ورود به پنل">
                         </span>
                         <div class="dropdown-content">
-                            {% if user.user_type == 'DOCTOR' %}
-                                <a href="{% url 'booking:doctor_dashboard' %}">مدیریت برنامه کاری</a>
-                                <a href="{% url 'booking:edit_profile' %}">ویرایش پروفایل پزشک</a>
-                                <a href="{% url 'booking:financial_report' %}">گزارش مالی</a>
-                            {% endif %}
-                            <form action="{% url 'logout' %}" method="post">
-                                {% csrf_token %}
-                                <button type="submit" class="link-button">خروج</button>
-                            </form>
+                            <a href="{% url 'booking:patient_dashboard' %}" title="نوبت‌های من">
+                                <span class="icon icon-calendar"></span> نوبت‌های من
+                            </a>
+                            <a href="{% url 'booking:signup' %}">
+                                <span class="icon icon-user"></span> ثبت نام پزشک
+                            </a>
+                            <a href="{% url 'booking:secretary_signup' %}">
+                                <span class="icon icon-user"></span> ثبت نام منشی
+                            </a>
+                            <a href="{% url 'login' %}">
+                                <span class="chevron-left"></span> ورود
+                            </a>
                         </div>
-                    </div>
-                    </div>
-                    </div>
-            {% else %}
-                  <div style="width: 100%;display: flex" >
-                    <div style="margin-right: 20px">
-                    <a href="{% url 'booking:doctor_list' %}" title="صفحه اصلی">
-                       <img src="/media/avalnobat.png" style="padding: 0; " alt="avalnobat-icon">
-                    </a>
-                    </div>
-                     <div class="dropdown" style="margin-right:auto;margin-left:15px">
-                               <span class="dropbtn nav-item">
-                                    <img src="/media/doctor.png" style="padding: 0; " alt="avalnobat-icon">
-                                </span>
-                                <div class="dropdown-content">
-                                     <a href="{% url 'booking:patient_dashboard' %}" title="نوبت‌های من">
-                                <i class="fas fa-calendar-check icon"></i> نوبت‌های من
-                                     </a>
-                                    <a href="{% url 'booking:signup' %}">
-                                        <span class="fas fa-user-plus"></span> ثبت نام پزشک
-                                    </a>
-                                    <a href="{% url 'booking:secretary_signup' %}">
-                                        <span class="fas fa-user-plus"></span> ثبت نام منشی
-                                    </a>
-                                    <a href="{% url 'login' %}">
-                                        <span class="fas fa-sign-in-alt"></span> ورود
-                                    </a>
-                                </div>
-                            </div>
-                       
                     </div>
                 </div>
             {% endif %}
@@ -698,16 +848,13 @@
     </main>
    
     <!-- موج دریا در بالای فوتر -->
-      <div class="studi_pre_footer">
+    <div class="studi_pre_footer">
         <div class="sc_relative">
             <div id="sc_separator_25" class="sc_separator cz_sep2_65 sc_sep_bottom z99 sc_relative">
                 <svg class="editorial" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" height="100px" width="100%" viewBox="0 24 150 28">
                     <defs> 
                         <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path> 
                     </defs> 
-                    <g style="display:none" class="parallax1"> 
-                        <use xlink:href="#gentle-wave" x="50" y="3" fill="#e0f7fa"></use> 
-                    </g> 
                     <g class="parallax2"> 
                         <use xlink:href="#gentle-wave" x="50" y="0" fill="#80deea"></use> 
                     </g> 
@@ -726,192 +873,256 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>درباره ما</h3>
-                    
-    <p href="{% url 'booking:accounting_guide' %}">📅 سیستم نوبت‌دهی و حسابداری مطب برای راحتی بیماران و مدیریت بهتر مالی!</p>
- <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=666774&Code=3IDfXjk2pOGlSbgWK4VAkIXXLpxdMTIf'>
-                <img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=666774&Code=3IDfXjk2pOGlSbgWK4VAkIXXLpxdMTIf'
-                 alt='نوبت دهی پزشکان' style='cursor:pointer' code='3IDfXjk2pOGlSbgWK4VAkIXXLpxdMTIf'>         </a>
+                    <h3>درباره اول نوبت</h3>
+                    <p>📅 سیستم نوبت‌دهی و حسابداری مطب برای راحتی بیماران و مدیریت بهتر مالی!</p>
+                    <!-- استفاده از تصویر محلی -->
+                    <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=666774&Code=3IDfXjk2pOGlSbgWK4VAkIXXLpxdMTIf'>
+                       <img src="/media/enamad-logo.png" alt='نماد اعتماد الکترونیکی اول نوبت' style='cursor:pointer; width: 100px;'>
+                    </a>
+              
                 </div>
                 <div class="footer-section">
-                    <h3>قوانین</h3>
+                    <h3>قوانین و راهنما</h3>
                     <ul>
-                   <li>
-                       <p>هزینه نوبت دهی  ۱۰۰,۰۰۰ ریال است که پس از دریافت نوبت از طریق درگاه (به پرداخت)دریافت میشود.
-                    وجه ویزیت در مطب دریافت میگردد.</p>
-                  </li>
-                   <li> <a href="{% url 'booking:accounting_guide' %}" >
-                    <img src="/media/hesabdari.png"  alt="avalnobat-icon">
-                </a></li>
-                <li><a href="{% url 'booking:help_guide' %}">راهنمای استفاده از سامانه</a></li>
+                        <li>هزینه نوبت دهی ۱۰۰,۰۰۰ ریال است که پس از دریافت نوبت از طریق درگاه (به پرداخت) دریافت میشود. وجه ویزیت در مطب دریافت میگردد.</li>
+                        <li><a href="{% url 'booking:accounting_guide' %}">
+                            <img src="/media/hesabdari.png" alt="راهنمای حسابداری اول نوبت">
+                        </a></li>
+                        <li><a href="{% url 'booking:help_guide' %}">راهنمای استفاده از سامانه</a></li>
+                    </ul>
                 </div>
                 <div class="footer-section">
-                    <h3>تماس با ما</h3>
+                    <h3>تماس با اول نوبت</h3>
                     <p>آدرس: مشهد - خیابان کوهسنگی - حکیم نظامی 30</p>
-                    <p>همراه : ۰9151110677</p>
+                    <p>همراه: ۰9151110677</p>
                     <p>ایمیل: info@avalnobat.ir</p>
                 </div>
             </div>
-         
         </div>
     </footer>
-   <!--javad <script src="https://cdn.jsdelivr.net/npm/jalaali-js/dist/jalaali.js"></script> -->
+    
     <script src="{% static 'booking/custom_jalali.js' %}"></script>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            window.userDate = null;
-            let pageConfig = {};
-
-            function getActivePage() {
-                if (document.getElementById('daily-patients-container')) {
-                    return {
-                        name: 'daily_patients',
-                        containerId: 'daily-patients-container',
-                        url: "{% url 'booking:daily_patients' '0000-00-00' %}"
-                    };
-                }
-                if (document.getElementById('secretary-payments-container')) {
-                    return {
-                        name: 'secretary_payments',
-                        containerId: 'secretary-payments-container',
-                        url: "{% url 'booking:secretary_payments' '0000-00-00' %}"
-                    };
-                }
-                if (document.getElementById('financial-report-container')) {
-                    return {
-                        name: 'financial_report',
-                        containerId: 'financial-report-container',
-                        url: "/financial-report/__period__/0000-00-00/"
-                    };
-                }
-                if (document.getElementById('secretary-panel-container')) {
-                    return {
-                        name: 'secretary_panel',
-                        containerId: 'secretary-panel-container',
-                        url: "{% url 'booking:secretary_panel' '0000-00-00' %}"
-                    };
-                }
-                return null;
+<script>
+    // ============================================
+    // بخش 1: وضعیت اینترنت (از کد جدید)
+    // ============================================
+    (function() {
+        function updateHeaderInternetStatus() {
+            const statusDiv = document.getElementById('header-internet-status');
+            const iconSpan = document.getElementById('header-status-icon');
+            const textSpan = document.getElementById('header-status-text');
+            
+            if (!statusDiv || !iconSpan || !textSpan) return;
+            
+            if (navigator.onLine) {
+                iconSpan.innerHTML = '<img src="/media/wifi2.png" style="display: block; width: 20px; height: 25px;">';
+                statusDiv.title = 'اینترنت متصل است';
+            } else {
+                iconSpan.innerHTML = '<img src="/media/wifi1.png" style="display: block; width: 20px; height: 25px;">';
+                statusDiv.title = '⚠️ اینترنت قطع است - تغییرات ذخیره نمی‌شود';
             }
+        }
+        
+        updateHeaderInternetStatus();
+        window.addEventListener('online', () => updateHeaderInternetStatus());
+        window.addEventListener('offline', () => updateHeaderInternetStatus());
+    })();
 
-            function initializeDate() {
-                const activePage = getActivePage();
-                if (!activePage) return;
+    // ============================================
+    // بخش 2: مدیریت تاریخ و ناوبری (از کد قدیم با اصلاحات)
+    // ============================================
+    document.addEventListener('DOMContentLoaded', function() {
+        window.userDate = null;
+        let pageConfig = {};
 
-                const container = document.getElementById(activePage.containerId);
-                const initialDateEl = container.querySelector('#dynamic-content');
-                const initialDateStr = initialDateEl ? initialDateEl.getAttribute('data-current-date') : null;
+        function getActivePage() {
+            // فقط صفحه secretary_payments برای این فرم
+            if (document.getElementById('secretary-payments-container')) {
+                return {
+                    name: 'secretary_payments',
+                    containerId: 'secretary-payments-container',
+                    url: "{% url 'booking:secretary_payments' '0000-00-00' %}"
+                };
+            }
+            return null;
+        }
 
-                let initialDate;
-                const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+        function initializeDate() {
+            const activePage = getActivePage();
+            if (!activePage) return;
 
-                if (initialDateStr && dateRegex.test(initialDateStr)) {
-                    // Server has rendered a specific, valid-looking date. This is the source of truth.
-                    const parts = initialDateStr.split('-');
-                    initialDate = new Date(parts[0], parts[1] - 1, parts[2]);
-                    window.userDate = initialDate;
-                    localStorage.setItem('userDate', initialDateStr);
-                    // The crucial part: DO NOT re-fetch. The content is already correct.
+            const container = document.getElementById(activePage.containerId);
+            const initialDateEl = container.querySelector('#dynamic-content');
+            const initialDateStr = initialDateEl ? initialDateEl.getAttribute('data-current-date') : null;
+
+            let initialDate;
+            const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+            if (initialDateStr && dateRegex.test(initialDateStr)) {
+                const parts = initialDateStr.split('-');
+                initialDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                window.userDate = initialDate;
+                localStorage.setItem('userDate', initialDateStr);
+            } else {
+                const savedDate = localStorage.getItem('userDate');
+                initialDate = savedDate ? new Date(savedDate) : new Date();
+                window.userDate = initialDate;
+                updateContentForDate(userDate, false);
+            }
+        }
+
+        window.updateContentForDate = async function(date, pushState = true) {
+            const activePage = getActivePage();
+            if (!activePage) return;
+
+            const urlDate = date.toISOString().split('T')[0];
+            localStorage.setItem('userDate', urlDate);
+
+            let targetUrl = activePage.url.replace('0000-00-00', urlDate);
+            const container = document.getElementById(activePage.containerId);
+
+            try {
+                container.style.opacity = '0.5';
+                const response = await fetch(targetUrl, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                if (!response.ok) throw new Error('Server response not OK');
+                const html = await response.text();
+                if (pushState) {
+                    history.pushState({ path: targetUrl }, '', targetUrl);
+                }
+                container.innerHTML = html;
+                
+                // 🔥 مهم: دوباره Event listenerهای فرم را تنظیم کن
+                reattachFormListeners();
+                
+            } catch (error) {
+                console.error('Fetch error:', error);
+                window.location.href = targetUrl;
+            } finally {
+                container.style.opacity = '1';
+            }
+        }
+        
+        // 🔥 تابع جدید برای اتصال مجدد Event listenerهای فرم
+        function reattachFormListeners() {
+            const form = document.getElementById('expense-form');
+            if (form && !form.hasAttribute('data-listener-attached')) {
+                form.setAttribute('data-listener-attached', 'true');
+                initFormSubmit();
+            }
+        }
+
+        // فرمت اعداد
+        function toEnglishNumbers(str) {
+            if (!str) return str;
+            const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+            const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            let result = String(str);
+            for (let i = 0; i < 10; i++) {
+                result = result.replace(new RegExp(persian[i], 'g'), i).replace(new RegExp(arabic[i], 'g'), i);
+            }
+            return result;
+        }
+
+        function initFormSubmit() {
+            const form = document.getElementById('expense-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', function(e) {
+                const description = document.getElementById('id_description')?.value;
+                let amount = document.getElementById('id_amount')?.value;
+                
+                if (!description || !amount) {
+                    e.preventDefault();
+                    alert('لطفاً شرح و مبلغ را وارد کنید');
+                    return;
+                }
+                
+                amount = toEnglishNumbers(amount).replace(/,/g, '');
+                document.getElementById('id_amount').value = amount;
+                
+                // ذخیره موقعیت اسکرول
+                sessionStorage.setItem('scrollPosition', window.scrollY);
+                sessionStorage.setItem('showSuccessMessage', 'true');
+                
+                return true;
+            });
+        }
+
+        // بازگشت به موقعیت قبلی
+        function restoreScrollPosition() {
+            const savedPosition = sessionStorage.getItem('scrollPosition');
+            const shouldShowMessage = sessionStorage.getItem('showSuccessMessage');
+            
+            if (savedPosition) {
+                setTimeout(() => {
+                    window.scrollTo(0, parseInt(savedPosition));
+                    sessionStorage.removeItem('scrollPosition');
+                }, 100);
+            }
+            
+            if (shouldShowMessage === 'true') {
+                const msg = document.createElement('div');
+                msg.textContent = 'هزینه با موفقیت ثبت شد';
+                msg.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#28a745;color:white;padding:12px 20px;border-radius:8px;z-index:10000;';
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 2000);
+                sessionStorage.removeItem('showSuccessMessage');
+            }
+        }
+
+        document.body.addEventListener('click', async function(e) {
+            const activePage = getActivePage();
+            if (!activePage) return;
+
+            const isPrev = e.target.closest('#prev-day-btn');
+            const isNext = e.target.closest('#next-day-btn');
+
+            if (isPrev || isNext) {
+                if (isPrev) {
+                    userDate.setDate(userDate.getDate() - 1);
                 } else {
-                    // No specific/valid date from server. Try localStorage, then default to now.
-                    const savedDate = localStorage.getItem('userDate');
-                    initialDate = savedDate ? new Date(savedDate) : new Date();
-                    window.userDate = initialDate;
-                    // The server rendered a default view, so we fetch the content for our target date.
+                    userDate.setDate(userDate.getDate() + 1);
+                }
+                updateContentForDate(userDate);
+            }
+        });
+
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.path) {
+                const url = new URL(event.state.path, window.location.origin);
+                const dateFromPath = url.pathname.split('/').filter(Boolean).pop();
+                if (dateFromPath && /^\d{4}-\d{2}-\d{2}$/.test(dateFromPath)) {
+                    userDate = new Date(dateFromPath);
                     updateContentForDate(userDate, false);
                 }
             }
-
-            window.updateContentForDate = async function(date, pushState = true) {
-                const activePage = getActivePage();
-                if (!activePage) return;
-
-                if (activePage.name === 'daily_patients' && typeof window.saveDailyPatientsForm === 'function') {
-                    try {
-                        await window.saveDailyPatientsForm();
-                    } catch (error) {
-                        console.error("Failed to save before navigating:", error);
-                        // Optional: ask user for confirmation to navigate without saving
-                        if (!confirm("تغییرات ذخیره نشد. آیا میخواهید ادامه دهید؟")) {
-                            return; // Stop navigation
-                        }
-                    }
-                }
-
-                const urlDate = date.toISOString().split('T')[0];
-                localStorage.setItem('userDate', urlDate);
-
-                let targetUrl = activePage.url.replace('0000-00-00', urlDate);
-                const container = document.getElementById(activePage.containerId);
-
-                if (activePage.name === 'financial_report') {
-                    const dynamicContent = container.querySelector('#dynamic-content');
-                    const period = dynamicContent ? dynamicContent.getAttribute('data-current-period') : 'daily';
-                    targetUrl = targetUrl.replace('__period__', period);
-                }
-
-                try {
-                    container.style.opacity = '0.5';
-                    const response = await fetch(targetUrl, {
-                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                    });
-                    if (!response.ok) throw new Error('Server response not OK');
-                    const html = await response.text();
-                    if (pushState) {
-                        history.pushState({ path: targetUrl }, '', targetUrl);
-                    }
-                    container.innerHTML = html;
-                    if (activePage.name === 'daily_patients' && typeof initializeDailyPatientsListeners === 'function') {
-                        initializeDailyPatientsListeners();
-                    }
-                } catch (error) {
-                    console.error('Fetch error:', error);
-                    window.location.href = targetUrl;
-                } finally {
-                    container.style.opacity = '1';
-                }
-            }
-
-            document.body.addEventListener('click', async function(e) {
-                const activePage = getActivePage();
-                if (!activePage) return;
-
-                const isPrev = e.target.closest('#prev-day-btn');
-                const isNext = e.target.closest('#next-day-btn');
-
-                if (isPrev || isNext) {
-                    if (activePage.name === 'daily_patients' && typeof window.saveDailyPatientsForm === 'function') {
-                        try {
-                            await window.saveDailyPatientsForm();
-                        } catch (error) {
-                            console.error("Form save failed, but navigating anyway:", error);
-                        }
-                    }
-
-                    if (isPrev) {
-                        userDate.setDate(userDate.getDate() - 1);
-                    } else {
-                        userDate.setDate(userDate.getDate() + 1);
-                    }
-                    updateContentForDate(userDate);
-                }
-            });
-
-            window.addEventListener('popstate', (event) => {
-                if (event.state && event.state.path) {
-                    const url = new URL(event.state.path, window.location.origin);
-                    const dateFromPath = url.pathname.split('/').filter(Boolean).pop();
-                    if (dateFromPath) {
-                        userDate = new Date(dateFromPath);
-                        updateContentForDate(userDate, false);
-                    }
-                }
-            });
-
-            initializeDate();
         });
-    </script>
+
+        // فرمت کردن فیلد مبلغ
+        function initAmountFormatting() {
+            const amountInput = document.getElementById('id_amount');
+            if (amountInput) {
+                amountInput.addEventListener('input', function() {
+                    let value = toEnglishNumbers(this.value);
+                    value = value.replace(/,/g, '').replace(/[^\d.-]/g, '');
+                    if (value && !isNaN(parseFloat(value))) {
+                        let parts = value.split('.');
+                        let integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                        this.value = integerPart + (parts[1] ? '.' + parts[1] : '');
+                    }
+                });
+            }
+        }
+
+        initializeDate();
+        initFormSubmit();
+        initAmountFormatting();
+        restoreScrollPosition();
+    });
+</script>
     {% block extra_js %}{% endblock %}
 </body>
 

@@ -1,0 +1,66 @@
+<!-- فایل: templates/booking/reservation_table_partial.html -->
+{% load booking_filters %}
+
+
+<div class="reservations-table-wrapper">
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>ردیف</th>
+                <th>تاریخ</th>
+                <th>روز</th>
+                <th>ساعت</th>
+                <th>نام و نام خانوادگی</th>
+                <th>شماره همراه</th>
+                <th>نوع رزرو</th>
+                <th>تغییر نوبت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reservation in reservations %}
+            <tr class="clickable-row" data-url="{% url 'booking:manage_day' date=date|to_jalali:'%Y-%m-%d' %}">
+                <td data-label="ردیف">{{ forloop.counter }}</td>
+                <td data-label="تاریخ">{{ date|to_jalali_date }}</td>
+                <td data-label="روز">{{ date|to_persian_weekday }}</td>
+                <td data-label="ساعت">{{ reservation.appointment_datetime|date:"H:i" }}</td>
+                <td data-label="نام بیمار">{{ reservation.patient_name }}</td>
+                <td data-label="شماره همراه" dir="ltr">{{ reservation.patient_phone }}</td>
+                <td data-label="نوع رزرو">
+                    {% if reservation.status == 1 %}
+                        <span class="status-badge status-1">رزرو شده</span>
+                    {% elif reservation.status == 2 %}
+                        <span class="status-badge status-2">تکمیل شده</span>
+                    {% elif reservation.status == 4 %}
+                        <span class="status-badge status-4">در انتظار</span>
+                    {% else %}
+                        <span class="status-badge">{{ reservation.status }}</span>
+                    {% endif %}
+                </td>
+                <td data-label="تغییر ">
+                    <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                        <select class="slot-select" data-appointment-id="{{ reservation.id }}" data-loaded="false">
+                            <option value="">در حال بارگیری...</option>
+                        </select>
+                        <button class="btn-change-slot" data-appointment-id="{{ reservation.id }}">
+                           تغییر
+                        </button>
+                    </div>
+                </td>
+                <td data-label="عملیات">
+                    <button class="btn-cancel-initial" data-appointment-id="{{ reservation.id }}">
+                        لغو نوبت
+                    </button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9" style="text-align: center; padding: 40px;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📭</div>
+                    <div style="color: #666;">هیچ نوبتی برای این روز وجود ندارد</div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

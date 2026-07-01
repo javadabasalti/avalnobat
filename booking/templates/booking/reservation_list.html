@@ -7,177 +7,800 @@
 {% block extra_css %}
 <link rel="stylesheet" type="text/css" href="{% static 'booking/css/custom.css' %}">
 <style>
-    /* اضافه کردن استایل hidden در صورت عدم وجود */
-    .hidden {
-        display: none !important;
+    .panel-container {
+        background: white;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
     }
     
-    /* استایل‌های اضافی برای اطمینان */
-    .cancel-confirmation {
+    .elegant-title {
+        color: #977a23;
+        font-size: 1.4rem;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .alert-info {
+        background-color: #e7f3fe;
+        color: #089e53;
+        border: 1px solid #bce8f1;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .tabs-container {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0;
+        padding: 0;
+        background: transparent;
+        border-bottom: 2px solid #0f978b;
+    }
+    
+    .tab-link {
+        display: flex;
+        flex-direction: column;
         align-items: center;
+        justify-content: center;
+        min-width: 90px;
+        padding: 10px 15px;
+        background: #f0f0f0;
+        border: none;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        position: relative;
+    }
+    
+    .tab-link:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+    }
+    
+    .tab-link.active {
+        background: #0f978b;
+        color: white;
+        box-shadow: 0 -2px 8px rgba(15, 151, 139, 0.3);
+    }
+    
+    /* خط اول: روز هفته */
+    .tab-link .weekday {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #555;
+    }
+    
+    .tab-link.active .weekday {
+        color: white;
+    }
+    
+    /* خط دوم: تاریخ */
+    .tab-link .date {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        color: #333;
+    }
+    
+    .tab-link.active .date {
+        color: white;
+    }
+    
+    /* خط سوم: تعداد نفر (با آیکون) */
+    .tab-link .count-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(15, 151, 139, 0.15);
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin-top: 3px;
+        transition: all 0.2s ease;
+    }
+    
+    .tab-link.active .count-wrapper {
+        background: rgba(255, 255, 255, 0.25);
+    }
+    
+    .tab-link .count-icon {
+        font-size: 11px;
+    }
+    
+    .tab-link .count-number {
+        font-weight: bold;
+        font-size: 13px;
+        color: #0f978b;
+    }
+    
+    .tab-link.active .count-number {
+        color: white;
+    }
+    
+    .tab-link .count-text {
+        font-size: 10px;
+        color: #666;
+    }
+    
+    .tab-link.active .count-text {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .reservations-table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #d0d0d0;
+        border-top: none;
+        border-radius: 0 0 12px 12px;
+        background: #0f978b;
+    }
+    
+    .report-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 2px;
+        background: #0f978b;
+    }
+    
+    .report-table th {
+        background: #0f978b;
+        color: white;
+        padding: 14px 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        text-align: center;
+        font-size: 13px;
+        border: none;
+    }
+    
+    .report-table td {
+        background: white;
+        padding: 12px 10px;
+        vertical-align: middle;
+        text-align: center;
+        font-size: 13px;
+        border: none;
+    }
+    
+    .report-table tr:hover td {
+        background: #f5f5f5;
+    }
+    
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        display: inline-block;
+    }
+    
+    .status-1 { background: #FFC107; color: #333; }
+    .status-2 { background: #28a745; color: white; }
+    .status-4 { background: #17a2b8; color: white; }
+    
+    .slot-select {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 11px;
+        padding: 5px 8px;
+        background: white;
+        cursor: pointer;
+        min-width: 150px;
+    }
+    
+    .slot-select:focus {
+        outline: none;
+        border-color: #0f978b;
+    }
+    
+    .btn-change-slot {
+        background: #0f978b;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    
+    .btn-change-slot:hover {
+        background: #0d7a70;
+        transform: translateY(-1px);
     }
     
     .btn-cancel-initial {
-        background-color: #f44336;
+        background: #dc3545;
         color: white;
         border: none;
-        padding: 5px 10px;
-        border-radius: 3px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 11px;
+        transition: all 0.2s;
+    }
+    
+    .btn-cancel-initial:hover {
+        background: #c82333;
+        transform: translateY(-1px);
+    }
+    
+    .loading-container {
+        text-align: center;
+        padding: 40px;
+        color: #0f978b;
+    }
+    
+    .loading-spinner {
+        width: 35px;
+        height: 35px;
+        border: 3px solid #e0f2fe;
+        border-top-color: #0f978b;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 12px;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+    
+    .clickable-row {
         cursor: pointer;
     }
     
-    .btn-confirm-yes {
-        background-color: #4CAF50;
-        color: white;
-        border: none;
-        padding: 5px 15px;
-        border-radius: 3px;
-        cursor: pointer;
+    #temp-message {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 20px;
+        border-radius: 8px;
+        z-index: 10000;
+        font-size: 14px;
+        font-weight: bold;
+        transition: opacity 0.3s;
+        direction: rtl;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
     
-    .btn-confirm-no {
-        background-color: #ff9800;
-        color: white;
-        border: none;
-        padding: 5px 15px;
-        border-radius: 3px;
-        cursor: pointer;
+    @media (max-width: 768px) {
+        .tabs-container {
+            gap: 5px;
+        }
+        .tab-link {
+            min-width: 70px;
+            padding: 8px 10px;
+        }
+        .tab-link .weekday {
+            font-size: 10px;
+        }
+        .tab-link .date {
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+        .tab-link .count-wrapper {
+            padding: 2px 6px;
+        }
+        .tab-link .count-number {
+            font-size: 11px;
+        }
+        .tab-link .count-text {
+            font-size: 9px;
+        }
+        .tab-link .count-icon {
+            font-size: 9px;
+        }
+        .report-table th, .report-table td {
+            padding: 8px 6px;
+            font-size: 11px;
+        }
+        .slot-select {
+            min-width: 100px;
+            font-size: 9px;
+        }
+        .btn-change-slot, .btn-cancel-initial {
+            padding: 3px 8px;
+            font-size: 9px;
+        }
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="panel-container">
-    <div style="position: relative;">
-        <h2 class="elegant-title">{{ page_title }}</h2>
-        <a href="{% url 'booking:doctor_list' %}" class="home-icon-link" title="صفحه اصلی">
-            <i class="fas fa-home"></i>
-        </a>
+    <h2 class="elegant-title">{{ page_title }}</h2>
+    
+    <div class="alert-info">
+        📌 برای ثبت نوبت جدید به صورت دستی در یک روز خاص، روی ردیف مورد نظر کلیک کنید.
     </div>
-    <div class="alert alert-info" style="text-align: center; margin-bottom: 1rem; background-color: #e7f3fe; color: #089e53; border: 1px solid #bce8f1; padding: 15px; border-radius: 4px;">
-         برای  ثبت نوبت جدید به صورت دستی در یک روز خاص، روی ردیف مورد نظر در جدول زیر کلیک کنید.
+    
+    <div class="tabs-container" id="date-tabs">
+        {% for group in grouped_reservations %}
+            <button class="tab-link {% if forloop.first %}active{% endif %}" 
+                    data-date="{{ group.date|date:'Y-m-d' }}" 
+                    data-date-jalali="{{ group.date|to_jalali_date }}">
+                <span class="weekday">{{ group.date|to_persian_weekday }}</span>
+                <span class="date">{{ group.date|to_jalali_date }}</span>
+                <div class="count-wrapper">
+                    <span class="count-icon">🧑</span>
+                    <span class="count-number">{{ group.reservations|length }}</span>
+                    <span class="count-text">نفر</span>
+                </div>
+            </button>
+        {% endfor %}
     </div>
-    <div style="text-align:left; margin-bottom: 1rem;">
-        <a href="{% url 'booking:daily_patients' %}" class="btn-submit">لیست بیماران امروز</a>
+    
+    <div id="table-container">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <div>در حال بارگذاری...</div>
+        </div>
     </div>
-
-    <table class="report-table">
-        <thead>
-            <tr>
-                <th>ردیف</th>
-                <th>تاریخ</th>
-                <th>روز</th>
-                <th>ساعت</th>
-                <th>نام و نام خانوادگی</th>
-                <th>شماره موبایل</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% if grouped_reservations %}
-                {% for group in grouped_reservations %}
-                    {% for reservation in group.reservations %}
-                        <tr style="background-color: {{ group.color }}; cursor: pointer;" class="clickable-row" data-url="{% url 'booking:manage_day' date=group.date|to_jalali:'%Y-%m-%d' %}">
-                            <td data-label="ردیف">{{ forloop.counter }}</td>
-                            <td data-label="تاریخ">{{ group.date|to_jalali_date }}</td>
-                            <td data-label="روز">{{ group.date|to_persian_weekday }}</td>
-                            <td data-label="ساعت">{{ reservation.appointment_datetime|time:"H:i" }}</td>
-                            <td data-label="نام و نام خانوادگی">{{ reservation.patient_name }}</td>
-                            <td data-label="شماره موبایل">{{ reservation.patient_phone }}</td>
-                            <td data-label="عملیات">
-                                <button class="btn-cancel-initial">لغو نوبت</button>
-                                <div class="cancel-confirmation hidden">
-                                    <form action="{% url 'booking:cancel_reservation' reservation.pk %}" method="post" style="display:inline;">
-                                        {% csrf_token %}
-                                        <button type="submit" class="btn-confirm-yes">بله</button>
-                                    </form>
-                                    <button class="btn-confirm-no">خیر</button>
-                                </div>
-                            </td>
-                        </tr>
-                    {% endfor %}
-                {% endfor %}
-            {% else %}
-                <tr>
-                    <td colspan="7" style="text-align:center;">هیچ رزروی برای آینده ثبت نشده است.</td>
-                </tr>
-            {% endif %}
-        </tbody>
-    </table>
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    // اول مطمئن شویم همه confirmations مخفی هستند
-    document.querySelectorAll('.cancel-confirmation').forEach(div => {
-        div.style.display = 'none';
-        div.classList.add('hidden');
-    });
+// ========================================
+// تابع دریافت CSRF Token
+// ========================================
+function getCSRFToken() {
+    const cookieValue = document.cookie.match('(^|; )csrftoken=([^;]*)');
+    if (cookieValue && cookieValue[2]) {
+        return cookieValue[2];
+    }
+    const token = document.querySelector('[name=csrfmiddlewaretoken]');
+    if (token) {
+        return token.value;
+    }
+    return '';
+}
+
+// ========================================
+// متغیرهای سراسری
+// ========================================
+let currentActiveTabDate = null;
+let currentActiveTabDateJalali = null;
+const loadedData = {};
+const loadingSlots = new Set();
+
+// ========================================
+// نمایش پیام موقت
+// ========================================
+function showTemporaryMessage(message, type) {
+    let msgDiv = document.getElementById('temp-message');
+    if (!msgDiv) {
+        msgDiv = document.createElement('div');
+        msgDiv.id = 'temp-message';
+        document.body.appendChild(msgDiv);
+    }
     
-    // Handle clickable rows
-    document.querySelectorAll('.clickable-row').forEach(row => {
-        row.addEventListener('click', function(event) {
-            if (event.target.closest('td[data-label="عملیات"]') || 
-                event.target.closest('.cancel-confirmation') ||
-                event.target.closest('.btn-cancel-initial')) {
-                return;
-            }
-            const url = this.dataset.url;
-            if (url) {
-                window.location.href = url;
+    msgDiv.style.backgroundColor = type === 'success' ? '#4caf50' : '#f44336';
+    msgDiv.style.color = 'white';
+    msgDiv.textContent = message;
+    msgDiv.style.opacity = '1';
+    
+    setTimeout(() => {
+        msgDiv.style.opacity = '0';
+        setTimeout(() => {
+            if (msgDiv.parentNode) msgDiv.remove();
+        }, 300);
+    }, 2000);
+}
+
+// ========================================
+// به‌روزرسانی تعداد در تب
+// ========================================
+function updateTabCount(date, newCount) {
+    const tab = document.querySelector(`.tab-link[data-date="${date}"]`);
+    if (tab) {
+        const countNumber = tab.querySelector('.count-number');
+        if (countNumber) {
+            countNumber.textContent = newCount;
+        }
+    }
+}
+
+// ========================================
+// لغو نوبت با AJAX
+// ========================================
+async function cancelAppointment(appointmentId, buttonElement, date) {
+    const row = buttonElement.closest('tr');
+    
+    if (!confirm('آیا از لغو این نوبت اطمینان دارید؟')) {
+        return;
+    }
+    
+    const originalText = buttonElement.textContent;
+    buttonElement.textContent = 'در حال لغو...';
+    buttonElement.disabled = true;
+    
+    try {
+        const response = await fetch(`/api/cancel-appointment/${appointmentId}/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCSRFToken(),
+                'Content-Type': 'application/json',
             }
         });
-    });
-
-    // Event delegation for the whole table
-    const table = document.querySelector('.report-table');
-    if (!table) return;
-
-    table.addEventListener('click', function(event) {
-        const target = event.target;
-
-        if (target.classList.contains('btn-cancel-initial')) {
-            event.stopPropagation();
-            event.preventDefault();
-            
-            // مخفی کردن همه دکمه‌های دیگر
-            table.querySelectorAll('.cancel-confirmation').forEach(div => {
-                div.style.display = 'none';
-                div.classList.add('hidden');
-            });
-            
-            table.querySelectorAll('.btn-cancel-initial').forEach(btn => {
-                btn.style.display = 'inline-block';
-            });
-
-            // نمایش confirmation مربوطه
-            const confirmationDiv = target.nextElementSibling;
-            if (confirmationDiv && confirmationDiv.classList.contains('cancel-confirmation')) {
-                target.style.display = 'none';
-                confirmationDiv.style.display = 'flex';
-                confirmationDiv.classList.remove('hidden');
-            }
-            
-        } else if (target.classList.contains('btn-confirm-no')) {
-            event.stopPropagation();
-            event.preventDefault();
-            
-            const confirmationDiv = target.closest('.cancel-confirmation');
-            if (confirmationDiv) {
-                confirmationDiv.style.display = 'none';
-                confirmationDiv.classList.add('hidden');
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            row.style.transition = 'all 0.3s ease';
+            row.style.opacity = '0';
+            setTimeout(() => {
+                row.remove();
+                showTemporaryMessage(data.message, 'success');
                 
-                const initialButton = confirmationDiv.previousElementSibling;
-                if (initialButton && initialButton.classList.contains('btn-cancel-initial')) {
-                    initialButton.style.display = 'inline-block';
+                // به روز رسانی تعداد نوبت‌ها در تب
+                const tbody = document.querySelector('#table-container tbody');
+                const remainingRows = tbody ? tbody.querySelectorAll('tr').length : 0;
+                updateTabCount(date, remainingRows);
+                
+                // بررسی خالی شدن جدول
+                if (tbody && tbody.children.length === 0) {
+                    const tableWrapper = row.closest('.reservations-table-wrapper');
+                    if (tableWrapper) {
+                        tableWrapper.innerHTML = `
+                            <div style="text-align: center; padding: 40px; background: white;">
+                                <div style="font-size: 48px; margin-bottom: 10px;">📭</div>
+                                <div style="color: #666;">هیچ نوبتی برای این روز وجود ندارد</div>
+                            </div>
+                        `;
+                    }
                 }
+            }, 300);
+        } else {
+            alert('❌ ' + (data.message || 'عملیات لغو با مشکل مواجه شد'));
+            buttonElement.textContent = originalText;
+            buttonElement.disabled = false;
+        }
+    } catch (error) {
+        console.error('Cancel appointment error:', error);
+        alert('❌ خطا در ارتباط با سرور');
+        buttonElement.textContent = originalText;
+        buttonElement.disabled = false;
+    }
+}
+
+// ========================================
+// تغییر نوبت
+// ========================================
+async function handleChangeSlot(event) {
+    event.stopPropagation();
+    const button = event.currentTarget;
+    const appointmentId = button.dataset.appointmentId;
+    const row = button.closest('tr');
+    const select = row.querySelector('.slot-select');
+    
+    if (!select || !select.value) {
+        alert('لطفاً یک نوبت را انتخاب کنید');
+        return;
+    }
+    
+    if (!confirm('آیا از تغییر نوبت اطمینان دارید؟')) return;
+    
+    button.disabled = true;
+    button.textContent = 'در حال تغییر...';
+    
+    try {
+        const response = await fetch('{% url "booking:change_appointment_slot" %}', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCSRFToken(), 'Content-Type': 'application/json' },
+            body: JSON.stringify({ appointment_id: appointmentId, new_slot_id: select.value, new_slot_datetime: select.value })
+        });
+        const data = await response.json();
+        if (data.success) {
+            showTemporaryMessage('✅ ' + data.message, 'success');
+            if (currentActiveTabDate) {
+                delete loadedData[currentActiveTabDate];
+                await loadTableForDate(currentActiveTabDate, currentActiveTabDateJalali, true);
+            }
+        } else {
+            alert('❌ خطا: ' + data.message);
+        }
+    } catch (error) {
+        console.error('Change slot error:', error);
+        alert('❌ خطا در ارتباط با سرور');
+    } finally {
+        button.disabled = false;
+        button.textContent = 'تغییر ';
+    }
+}
+
+// ========================================
+// بارگذاری نوبت‌های جایگزین
+// ========================================
+async function loadSlotsBatch(appointmentIds, retryCount = 0) {
+    if (!appointmentIds || appointmentIds.length === 0) return {};
+    
+    const newIds = appointmentIds.filter(id => {
+        const select = document.querySelector(`.slot-select[data-appointment-id="${id}"]`);
+        if (!select) return false;
+        const isLoaded = select.getAttribute('data-loaded') === 'true';
+        const isLoading = loadingSlots.has(id);
+        return !isLoaded && !isLoading;
+    });
+    
+    if (newIds.length === 0) return {};
+    
+    newIds.forEach(id => loadingSlots.add(id));
+    
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        
+        const response = await fetch('/api/appointment-slots-batch/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCSRFToken(),
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ appointment_ids: newIds }),
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            for (const [appointmentId, slotData] of Object.entries(data.data)) {
+                const select = document.querySelector(`.slot-select[data-appointment-id="${appointmentId}"]`);
+                if (select) {
+                    if (slotData.success && slotData.slots && slotData.slots.length > 0) {
+                        select.innerHTML = '';
+                        slotData.slots.forEach(slot => {
+                            const option = document.createElement('option');
+                            option.value = slot.id || slot.datetime;
+                            option.textContent = slot.display;
+                            if (slot.is_current) {
+                                option.selected = true;
+                            }
+                            select.appendChild(option);
+                        });
+                        select.setAttribute('data-loaded', 'true');
+                    } else {
+                        select.innerHTML = '<option value="">❌ نوبتی یافت نشد</option>';
+                        select.setAttribute('data-loaded', 'empty');
+                    }
+                }
+                loadingSlots.delete(appointmentId);
             }
         }
+    } catch (error) {
+        console.error('Batch load error:', error);
+        if (retryCount < 2) {
+            newIds.forEach(id => loadingSlots.delete(id));
+            await new Promise(resolve => setTimeout(resolve, 1000 * (retryCount + 1)));
+            return loadSlotsBatch(newIds, retryCount + 1);
+        }
+    }
+    return {};
+}
+
+// ========================================
+// بارگذاری جدول برای یک روز خاص
+// ========================================
+async function loadTableForDate(date, dateJalali, keepActiveTab = false) {
+    const container = document.getElementById('table-container');
+    if (!container) return;
+    
+    if (!keepActiveTab) {
+        currentActiveTabDate = date;
+        currentActiveTabDateJalali = dateJalali;
+    }
+    
+    if (loadedData[date]) {
+        container.innerHTML = loadedData[date];
+        reinjectStyles();
+        attachTableEvents(date);
+        const selects = container.querySelectorAll('.slot-select:not([data-loaded="true"])');
+        const ids = Array.from(selects).map(s => s.dataset.appointmentId).filter(id => id);
+        if (ids.length > 0) await loadSlotsBatch(ids);
+        return;
+    }
+    
+    container.innerHTML = `<div class="loading-container"><div class="loading-spinner"></div><div>در حال بارگذاری نوبت‌های ${dateJalali}...</div></div>`;
+    
+    try {
+        const response = await fetch(`/api/reservations-by-date/?date=${date}`);
+        if (!response.ok) throw new Error('خطا در دریافت داده');
+        const html = await response.text();
+        loadedData[date] = html;
+        container.innerHTML = html;
+        
+        reinjectStyles();
+        attachTableEvents(date);
+        
+        const selects = container.querySelectorAll('.slot-select');
+        const ids = Array.from(selects).map(s => s.dataset.appointmentId).filter(id => id);
+        if (ids.length > 0) await loadSlotsBatch(ids);
+    } catch (error) {
+        console.error('Error loading table:', error);
+        container.innerHTML = `<div class="loading-container" style="color: red;">❌ خطا در بارگذاری<br><button onclick="location.reload()" style="margin-top:10px;padding:8px 16px;background:#0f978b;color:white;border:none;border-radius:4px;">تلاش مجدد</button></div>`;
+    }
+}
+
+// تزریق مجدد استایل به محتوای بارگذاری شده
+function reinjectStyles() {
+    if (!document.getElementById('dynamic-table-styles')) {
+        const styleTag = document.createElement('style');
+        styleTag.id = 'dynamic-table-styles';
+        styleTag.textContent = `
+            .reservations-table-wrapper {
+                overflow-x: auto;
+                border: 1px solid #d0d0d0;
+                border-top: none;
+                border-radius: 0 0 12px 12px;
+                background: #0f978b;
+            }
+            .report-table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 2px;
+                background: #0f978b;
+            }
+            .report-table th {
+                background: #0f978b;
+                color: white;
+                padding: 14px 12px;
+                font-weight: 700;
+                white-space: nowrap;
+                text-align: center;
+                font-size: 13px;
+                border: none;
+            }
+            .report-table td {
+                background: white;
+                padding: 12px 10px;
+                vertical-align: middle;
+                text-align: center;
+                font-size: 13px;
+                border: none;
+            }
+            .report-table tr:hover td {
+                background: #f5f5f5;
+            }
+            .status-badge {
+                padding: 4px 12px;
+                border-radius: 20px;
+                font-size: 11px;
+                font-weight: 600;
+                display: inline-block;
+            }
+            .status-1 { background: #FFC107; color: #333; }
+            .status-2 { background: #28a745; color: white; }
+            .status-4 { background: #17a2b8; color: white; }
+            .slot-select {
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                font-size: 11px;
+                padding: 5px 8px;
+                background: white;
+                cursor: pointer;
+                min-width: 150px;
+            }
+            .btn-change-slot {
+                background: #0f978b;
+                color: white;
+                border: none;
+                padding: 6px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 11px;
+            }
+            .btn-change-slot:hover {
+                background: #0d7a70;
+            }
+            .btn-cancel-initial {
+                background: #dc3545;
+                color: white;
+                border: none;
+                padding: 6px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 11px;
+            }
+            .btn-cancel-initial:hover {
+                background: #c82333;
+            }
+            .clickable-row {
+                cursor: pointer;
+            }
+        `;
+        document.head.appendChild(styleTag);
+    }
+}
+
+// ========================================
+// اتصال رویدادها
+// ========================================
+function attachTableEvents(currentDate) {
+    // رویداد تغییر نوبت
+    document.querySelectorAll('.btn-change-slot').forEach(btn => {
+        btn.removeEventListener('click', handleChangeSlot);
+        btn.addEventListener('click', handleChangeSlot);
     });
+    
+    // رویداد لغو نوبت
+    document.querySelectorAll('.btn-cancel-initial').forEach(btn => {
+        btn.removeEventListener('click', btn._cancelHandler);
+        
+        btn._cancelHandler = function(e) {
+            e.stopPropagation();
+            e.preventDefault();
+            const appointmentId = btn.getAttribute('data-appointment-id');
+            if (appointmentId && currentDate) {
+                cancelAppointment(appointmentId, btn, currentDate);
+            }
+        };
+        btn.addEventListener('click', btn._cancelHandler);
+    });
+    
+    // رویداد کلیک روی ردیف
+    document.querySelectorAll('.clickable-row').forEach(row => {
+        row.removeEventListener('click', row._clickHandler);
+        
+        row._clickHandler = function(e) {
+            if (!e.target.closest('.btn-change-slot') && 
+                !e.target.closest('.btn-cancel-initial') && 
+                !e.target.closest('.slot-select')) {
+                const url = row.dataset.url;
+                if (url) window.location.href = url;
+            }
+        };
+        row.addEventListener('click', row._clickHandler);
+    });
+}
+
+// ========================================
+// راه‌اندازی تب‌ها
+// ========================================
+function setupTabs() {
+    const tabs = document.querySelectorAll('.tab-link');
+    if (tabs.length === 0) return;
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', async function() {
+            tabs.forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            
+            currentActiveTabDate = this.dataset.date;
+            currentActiveTabDateJalali = this.dataset.dateJalali;
+            
+            await loadTableForDate(this.dataset.date, this.dataset.dateJalali);
+        });
+    });
+    
+    const activeTab = document.querySelector('.tab-link.active');
+    if (activeTab) {
+        currentActiveTabDate = activeTab.dataset.date;
+        currentActiveTabDateJalali = activeTab.dataset.dateJalali;
+        loadTableForDate(activeTab.dataset.date, activeTab.dataset.dateJalali);
+    }
+}
+
+// ========================================
+// مقداردهی اولیه
+// ========================================
+document.addEventListener('DOMContentLoaded', function() {
+    setupTabs();
 });
 </script>
 {% endblock %}

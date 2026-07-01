@@ -28,7 +28,7 @@ class Migration(migrations.Migration):
             model_name="doctorprofile",
             name="secretary_mobile",
             field=models.CharField(
-                blank=True, max_length=20, null=True, verbose_name="موبایل منشی"
+                blank=True, max_length=20, null=True, verbose_name="همراه منشی"
             ),
         ),
         migrations.AddField(

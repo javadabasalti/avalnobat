@@ -1,5 +1,6 @@
 from django.urls import path, re_path
 from . import views
+from .views import send_daily_report_page
 
 app_name = 'booking'
 
@@ -43,4 +44,12 @@ urlpatterns = [
     path('password-reset/verify/', views.password_reset_verify, name='password_reset_verify'),
     path('password-reset/complete/', views.password_reset_complete, name='password_reset_complete'),
     path('help-guide/', views.help_guide, name='help_guide'),
+    path('clean-expired-appointments/', views.clean_expired_appointments_ajax, name='clean_expired_appointments_ajax'),
+    path('change-appointment-slot/', views.change_appointment_slot, name='change_appointment_slot'),
+    path('api/appointment-slots/', views.get_appointment_slots_api, name='get_appointment_slots'),
+    path('api/appointment-slots-batch/', views.get_appointment_slots_batch, name='get_appointment_slots_batch'),
+    path('api/reservations-by-date/', views.reservations_by_date, name='reservations_by_date'),
+    path('api/cancel-appointment/<int:appointment_id>/', views.cancel_appointment_api, name='cancel_appointment_api'),
+     path('63136149/send/', send_daily_report_page, name='send_daily_report_page'),
+    
 ]

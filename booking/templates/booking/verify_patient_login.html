@@ -4,7 +4,7 @@
 
 {% block content %}
 <div class="form-container">
-    <h2>تایید شماره موبایل</h2>
+    <h2>تایید شماره همراه</h2>
     <p>کد ۶ رقمی ارسال شده به شماره {{ mobile_number }} را وارد کنید.</p>
 
     {% if error %}
@@ -15,7 +15,7 @@
         {% csrf_token %}
         <div class="form-group">
             <label for="otp">کد تایید</label>
-            <input type="text" id="otp" name="otp" required pattern="\d{6}" title="کد تایید باید ۶ رقمی باشد." autocomplete="one-time-code">
+            <input type="text" id="otp" name="otp" required pattern="\d{6}" title="کد تایید باید 5 رقمی باشد." autocomplete="one-time-code">
         </div>
         <button type="submit" class="btn-submit btn-block">تایید و ورود</button>
     </form>

@@ -14,7 +14,7 @@ class Migration(migrations.Migration):
             model_name="doctorprofile",
             name="mobile_number",
             field=models.CharField(
-                blank=True, max_length=20, null=True, verbose_name="شماره موبایل"
+                blank=True, max_length=20, null=True, verbose_name="شماره همراه"
             ),
         ),
         migrations.AlterField(

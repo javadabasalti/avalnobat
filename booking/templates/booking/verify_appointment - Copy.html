@@ -1,0 +1,594 @@
+{% extends 'booking/base.html' %}
+
+{% block title %}{{ page_title }} - AvalNobat{% endblock %}
+
+{% block content %}
+<style>
+    .center-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        border: 1px solid #e9ecef;
+        padding: 2rem;
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        font-family: 'IRANSans', 'Vazir', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* عنوان اصلی */
+    .main-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #2c7da0 0%, #4a90e2 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .main-title i {
+        background: none;
+        color: #2c7da0;
+    }
+
+    /* بخش‌های مختلف */
+    .section {
+        background: white;
+        border-radius: 20px;
+        padding: 1.2rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid #eef2f6;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #2c7da0;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid #eef2f6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .section-title i {
+        color: #2c7da0;
+    }
+
+    /* لیست آیتم‌ها */
+    .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .info-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        color: #2c3e50;
+        font-size: 0.95rem;
+        border-bottom: 1px dashed #f0f0f0;
+    }
+
+    .info-list li:last-child {
+        border-bottom: none;
+    }
+
+    .info-list li i {
+        width: 28px;
+        color: #4a90e2;
+        font-size: 1rem;
+    }
+
+    .info-list li strong {
+        color: #2c7da0;
+    }
+
+    .example-text {
+        background: #f8f9fa;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: #666;
+        margin-right: 8px;
+    }
+
+    /* باکس قیمت */
+    .price-box {
+        background: linear-gradient(135deg, #2c7da0, #4a90e2);
+        color: white;
+        padding: 14px;
+        border-radius: 16px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin: 1rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    /* هشدار فیلترشکن */
+    .vpn-warning {
+        background: linear-gradient(135deg, #fff3e0, #ffe8d6);
+        border-right: 4px solid #ff9800;
+        border-radius: 14px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 1rem 0;
+        color: #e65100;
+        font-size: 0.9rem;
+    }
+
+    .vpn-warning i {
+        font-size: 1.4rem;
+        color: #ff9800;
+    }
+
+    /* باکس موفقیت */
+    .success-box {
+        background: linear-gradient(135deg, #e8f5e9, #c8e6d9);
+        border-right: 4px solid #4caf50;
+        border-radius: 14px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 1rem 0;
+        color: #2e7d32;
+    }
+
+    .success-box i {
+        font-size: 1.4rem;
+        color: #4caf50;
+    }
+
+    /* فیلد ورودی */
+    .input-group {
+        margin: 1.5rem 0;
+        text-align: center;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1rem;
+    }
+
+    .input-group label i {
+        color: #2c7da0;
+        margin-left: 8px;
+    }
+
+    .center-container input {
+        padding: 14px 16px;
+        width: 70%;
+        text-align: center;
+        font-size: 1.3rem;
+        letter-spacing: 6px;
+        border: 2px solid #e2e8f0;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        font-weight: bold;
+        direction: ltr;
+        display: inline-block;
+    }
+
+    .center-container input:focus {
+        outline: none;
+        border-color: #2c7da0;
+        box-shadow: 0 0 0 3px rgba(44,125,160,0.1);
+    }
+
+    /* دکمه */
+    .btn-submit {
+        background: linear-gradient(135deg, #2c7da0, #4a90e2);
+        color: white;
+        padding: 14px 35px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        margin-top: 10px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: auto;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(44,125,160,0.3);
+    }
+
+    /* خطا */
+    .error {
+        color: #d32f2f;
+        background-color: #ffebee;
+        border: 1px solid #ffcdd2;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-align: right;
+    }
+
+    /* لینک بازگشت */
+    .back-link {
+        display: inline-block;
+        margin-top: 1.5rem;
+        color: #7f8c8d;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        text-align: center;
+        width: 100%;
+    }
+
+    .back-link:hover {
+        color: #2c7da0;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    hr {
+        margin: 1rem 0;
+        border: none;
+        border-top: 1px solid #eef2f6;
+    }
+
+    /* responsive */
+    @media (max-width: 576px) {
+        .center-container {
+            padding: 1.2rem;
+            margin: 1rem;
+        }
+        .main-title {
+            font-size: 1.4rem;
+        }
+        .section-title {
+            font-size: 1rem;
+        }
+        .center-container input {
+            width: 85%;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+        }
+        .info-list li {
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+        }
+    }
+</style>
+
+<div class="center-container">
+    <!-- عنوان اصلی -->
+    <div class="main-title">
+        <i class="fas fa-lock"></i>
+        🔐 تأیید کد پیامکی
+    </div>
+
+    <!-- بخش ۱: تأیید کد -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-envelope"></i>
+            مرحله اول: تأیید هویت
+        </div>
+        <ul class="info-list">
+            <li>
+                <i class="fas fa-mobile-alt"></i>
+                <span>لحظاتی بعد، یک پیامک حاوی کد تأیید برای شما ارسال می‌شود.</span>
+            </li>
+            <li>
+                <i class="fas fa-keyboard"></i>
+                <span>کد دریافتی را در کادر زیر وارد کرده و دکمه <strong>«تأیید و ادامه»</strong> را بزنید.</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- فرم اصلی -->
+    <form method="post" class="text-center" id="verifyForm">
+        {% csrf_token %}
+        
+        <!-- نمایش خطاها -->
+        {% if error %}
+        <div class="error">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>{{ error }}</span>
+        </div>
+        {% endif %}
+        
+        <div class="input-group">
+            <label>
+                <i class="fas fa-key"></i>
+                کد تأیید پیامکی
+            </label>
+            <input type="text" id="otp" name="otp" required maxlength="5" placeholder="•••••" dir="ltr" autocomplete="one-time-code">
+            <div id="otp-status" style="font-size: 12px; margin-top: 8px; text-align: center;"></div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+            <i class="fas fa-check-circle"></i>
+            تأیید و ادامه
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </form>
+
+    <!-- باکس قیمت -->
+    <div class="price-box">
+        <i class="fas fa-credit-card"></i>
+        پس از تأیید کد، صفحه پرداخت مبلغ ۱۰۰,۰۰۰ ریال نمایش داده می‌شود
+        <i class="fas fa-arrow-left"></i>
+    </div>
+
+    <!-- بخش ۲: اطلاعات پرداخت بانکی -->
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-university"></i>
+            💳 اطلاعات پرداخت در صفحه بانک
+        </div>
+        <ul class="info-list">
+            <li>
+                <i class="fas fa-credit-card"></i>
+                <span>شماره کارت خود را وارد کنید</span>
+            </li>
+            <li>
+                <i class="fas fa-lock"></i>
+                <span>رمز دوم (CVV2) را وارد نمایید</span>
+            </li>
+            <li>
+                <i class="fas fa-calendar-alt"></i>
+                <span>
+                    تاریخ انقضای کارت:
+                    <strong>به صورت دو رقم ماه و دو رقم سال</strong>
+                    <span class="example-text">مثال: ۰۳ برای ماه و ۰۷ برای سال ۱۴۰۷</span>
+                </span>
+            </li>
+            <li>
+                <i class="fas fa-shield-alt"></i>
+                <span>کد امنیتی (درگاه بانک) را وارد کنید</span>
+            </li>
+            <li>
+                <i class="fas fa-sync-alt"></i>
+                <span>برای دریافت <strong>رمز پویا</strong> کلیک کنید</span>
+            </li>
+            <li>
+                <i class="fas fa-check-double"></i>
+                <span>رمز پویای دریافتی را وارد و دکمه <strong>پرداخت</strong> را بزنید</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- باکس موفقیت -->
+    <div class="success-box">
+        <i class="fas fa-check-circle"></i>
+        <span><strong>✅ پس از پرداخت موفق، ساعت و روز نوبت برای شما پیامک می‌شود.</strong></span>
+    </div>
+
+    <!-- هشدار فیلترشکن -->
+    <div class="vpn-warning">
+        <i class="fas fa-shield-alt"></i>
+        <span><strong>⚠️ توجه مهم:</strong> اگر از فیلترشکن استفاده می‌کنید، پیش از کلیک روی «تأیید و ادامه» آن را خاموش کنید.</span>
+    </div>
+
+    <hr>
+
+    <a href="javascript:history.back()" class="back-link">
+        <i class="fas fa-arrow-right"></i>
+        بازگشت
+    </a>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ========================================
+    // دریافت عناصر DOM
+    // ========================================
+    const otpInput = document.getElementById('otp');
+    const submitBtn = document.getElementById('submitBtn');
+    const verifyForm = document.getElementById('verifyForm');
+    const otpStatus = document.getElementById('otp-status');
+
+    // ========================================
+    // فوکوس خودکار روی فیلد کد تایید
+    // ========================================
+    document.addEventListener('DOMContentLoaded', function() {
+        if (otpInput) {
+            otpInput.focus();
+            console.log('فوکوس انجام شد');
+        }
+    });
+
+    // ========================================
+    // اعتبارسنجی ورودی - قبول همه کاراکترها
+    // فقط محدودیت طول 5 کاراکتر
+    // ========================================
+    if (otpInput) {
+        otpInput.addEventListener('input', function(e) {
+            // حذف فاصله و کاراکترهای کنترلی
+            let value = this.value.replace(/[\s\n\r\t]/g, '');
+            
+            // محدودیت به 5 کاراکتر
+            if (value.length > 5) {
+                value = value.slice(0, 5);
+            }
+            
+            this.value = value;
+            
+            // تغییر ظاهر بر اساس تعداد کاراکترها
+            if (value.length === 0) {
+                this.placeholder = '•••••';
+                if (otpStatus) otpStatus.innerHTML = '';
+                this.style.borderColor = '#e2e8f0';
+                this.style.backgroundColor = '';
+            } else if (value.length === 5) {
+                this.placeholder = '✓ کامل';
+                if (otpStatus) {
+                    otpStatus.innerHTML = '✓ کد کامل شد';
+                    otpStatus.style.color = '#4caf50';
+                }
+                this.style.borderColor = '#4caf50';
+                this.style.backgroundColor = '#e8f5e9';
+            } else {
+                this.placeholder = '•••••';
+                if (otpStatus) otpStatus.innerHTML = `${value.length}/5 کاراکتر`;
+                otpStatus.style.color = '#ff9800';
+                this.style.borderColor = '#ff9800';
+                this.style.backgroundColor = '#fff3e0';
+            }
+        });
+        
+        // ========================================
+        // مدیریت رویداد Enter
+        // ========================================
+        otpInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (this.value.length === 5) {
+                    console.log('Enter pressed - submitting form');
+                    verifyForm.submit();
+                } else {
+                    alert('لطفاً کد ۵ رقمی را کامل وارد کنید');
+                }
+                return false;
+            }
+        });
+    }
+
+    // ========================================
+    // جلوگیری از ارسال فرم خالی یا ناقص
+    // ========================================
+    if (verifyForm) {
+        verifyForm.addEventListener('submit', function(e) {
+            const otpValue = otpInput.value.trim();
+            if (otpValue.length !== 5) {
+                e.preventDefault();
+                alert('لطفاً کد ۵ رقمی را کامل وارد کنید');
+                otpInput.focus();
+                return false;
+            }
+            
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> در حال پردازش...';
+            }
+        });
+    }
+
+    // ========================================
+    // دریافت خودکار کد از پیامک (Web OTP API)
+    // ========================================
+    
+    function showStatusMessage(message, isError = false) {
+        if (otpStatus) {
+            otpStatus.innerHTML = message;
+            otpStatus.style.color = isError ? '#d32f2f' : '#2c7da0';
+            setTimeout(() => {
+                if (otpStatus.innerHTML === message) {
+                    otpStatus.innerHTML = '';
+                }
+            }, 5000);
+        }
+    }
+
+    async function autoReceiveOTP() {
+        if (!otpInput) return;
+        
+        // بررسی پشتیبانی مرورگر
+        if (!('OTPCredential' in window)) {
+            console.log('Web OTP API پشتیبانی نمی‌شود');
+            showStatusMessage('⚠️ مرورگر شما از دریافت خودکار کد پشتیبانی نمی‌کند. لطفاً کد را دستی وارد کنید.', true);
+            return;
+        }
+        
+        // بررسی امنیت
+        const isSecure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+        if (!isSecure) {
+            console.log('Web OTP API نیاز به HTTPS دارد');
+            showStatusMessage('⚠️ برای دریافت خودکار کد، سایت باید با پروتکل HTTPS اجرا شود.', true);
+            return;
+        }
+        
+        try {
+            console.log('در انتظار دریافت کد از پیامک...');
+            showStatusMessage('📱 در انتظار دریافت کد از پیامک...');
+            
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => {
+                controller.abort();
+                console.log('Timeout: دریافت کد از پیامک');
+                showStatusMessage('⏰ زمان دریافت کد به پایان رسید. لطفاً کد را دستی وارد کنید.', true);
+            }, 60000);
+            
+            const otp = await navigator.credentials.get({
+                otp: { transport: ['sms'] },
+                signal: controller.signal
+            });
+            
+            clearTimeout(timeoutId);
+            
+            if (otp && otp.code) {
+                console.log('کد دریافت شد:', otp.code);
+                
+                let receivedCode = otp.code.replace(/[\s\n\r\t]/g, '');
+                if (receivedCode.length > 5) {
+                    receivedCode = receivedCode.slice(0, 5);
+                }
+                
+                otpInput.value = receivedCode;
+                otpInput.style.borderColor = '#4caf50';
+                otpInput.style.backgroundColor = '#e8f5e9';
+                showStatusMessage('✓ کد خودکار وارد شد');
+                
+                if (receivedCode.length === 5) {
+                    showStatusMessage('✓ کد کامل شد، در حال ارسال...');
+                    setTimeout(() => {
+                        console.log('ارسال خودکار فرم...');
+                        if (verifyForm) {
+                            verifyForm.submit();
+                        }
+                    }, 800);
+                } else if (receivedCode.length > 0 && receivedCode.length < 5) {
+                    showStatusMessage(`⚠️ کد دریافتی ${receivedCode.length} کاراکتر است. لطفاً کد کامل را وارد کنید.`, true);
+                }
+            }
+        } catch (err) {
+            if (err.name === 'AbortError') {
+                console.log('دریافت کد لغو شد (Timeout)');
+            } else {
+                console.log('خطا در دریافت خودکار کد:', err);
+                showStatusMessage('❌ خطا در دریافت خودکار کد. لطفاً کد را دستی وارد کنید.', true);
+            }
+        }
+    }
+
+    // شروع دریافت خودکار کد
+    setTimeout(() => {
+        autoReceiveOTP();
+    }, 1000);
+</script>
+{% endblock %}

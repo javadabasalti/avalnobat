@@ -56,7 +56,7 @@
             <p class="error">{{ error }}</p>
         {% endif %}
         <label for="otp"><strong>کد تأیید:</strong></label><br>
-        <input type="text" id="otp" name="otp" required maxlength="6">
+        <input type="text" id="otp" name="otp" required maxlength="5"  autocomplete="one-time-code">
         <br>
         <button type="submit">تأیید و ثبت نام</button>
     </form>

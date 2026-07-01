@@ -99,6 +99,49 @@
         justify-content: space-between;
         align-items: center;
     }
+    
+    /* استایل برای فیلدهای فرم */
+    #booking-section .form-group {
+        margin-bottom: 15px;
+    }
+    
+    #booking-section label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    
+    #booking-section input, 
+    #booking-section select, 
+    #booking-section textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    #booking-section input:focus, 
+    #booking-section select:focus, 
+    #booking-section textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+    }
+    
+    /* هایلایت فیلد در حال فوکوس */
+    .highlight-field {
+        border-color: #007bff !important;
+        box-shadow: 0 0 0 2px rgba(0,123,255,0.25) !important;
+        animation: pulse 0.5s ease;
+    }
+    
+    @keyframes pulse {
+        0% { background-color: #fff; }
+        50% { background-color: #e7f3ff; }
+        100% { background-color: #fff; }
+    }
 </style>
 
 <div id="dynamic-content" class="booking-container" data-current-date="{{ date|date:"Y-m-d" }}">
@@ -150,7 +193,7 @@
 
     <!-- Add Slot Button -->
     <div class="add-slot-container">
-        <button type="button" class="submit-btn book-btn" id="toggle-block-btns">x فعال و غیر فعال ساعت نوبت</button>
+        <button type="button" class="submit-btn book-btn" id="toggle-block-btns">✕ فعال و غیر فعال ساعت نوبت</button>
         <form method="post" style="display: inline;">
             {% csrf_token %}
             <input type="hidden" name="action" value="add_slot">
@@ -192,6 +235,99 @@
     const hiddenSlotInput = document.getElementById('hidden-selected-slot');
     const formTimeSpans = document.querySelectorAll('.form-time');
 
+    // ========================================
+    // تابع برای پیدا کردن فیلد نام بیمار
+    // ========================================
+    function findPatientNameField() {
+        // روش‌های مختلف برای پیدا کردن فیلد نام بیمار
+        
+        // 1. با id
+        let field = document.getElementById('id_patient_name');
+        
+        // 2. با name
+        if (!field) {
+            field = document.querySelector('input[name="patient_name"]');
+        }
+        
+        // 3. با نام لیبل
+        if (!field) {
+            const labels = document.querySelectorAll('#booking-section label');
+            for (let label of labels) {
+                if (label.textContent.includes('نام') && label.textContent.includes('نام خانوادگی')) {
+                    const forAttr = label.getAttribute('for');
+                    if (forAttr) {
+                        field = document.getElementById(forAttr);
+                    }
+                    break;
+                }
+            }
+        }
+        
+        // 4. پیدا کردن اولین فیلد متنی در بخش فرم (fallback)
+        if (!field) {
+            const inputs = bookingSection.querySelectorAll('input[type="text"], input:not([type]), textarea');
+            for (let input of inputs) {
+                if (input.name && (input.name.includes('name') || input.id.includes('name'))) {
+                    field = input;
+                    break;
+                }
+            }
+        }
+        
+        // 5. اگر هیچکدام نشد، اولین فیلد ورودی را برمی‌گرداند
+        if (!field) {
+            field = bookingSection.querySelector('input, select, textarea');
+        }
+        
+        console.log('فیلد نام بیمار پیدا شد:', field);
+        return field;
+    }
+
+    // ========================================
+    // تابع برای فوکوس روی فیلد نام بیمار
+    // ========================================
+    function focusOnPatientName() {
+        const patientNameField = findPatientNameField();
+        
+        if (patientNameField) {
+            // اسکرول به فیلد
+            patientNameField.scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center' 
+            });
+            
+            // فوکوس کردن
+            setTimeout(() => {
+                patientNameField.focus();
+                
+                // اضافه کردن کلاس برای هایلایت
+                patientNameField.classList.add('highlight-field');
+                setTimeout(() => {
+                    patientNameField.classList.remove('highlight-field');
+                }, 500);
+                
+                // اگر فیلد خالی است، می‌توانیم placeholder را موقتاً تغییر دهیم
+                if (!patientNameField.value && patientNameField.placeholder) {
+                    const originalPlaceholder = patientNameField.placeholder;
+                    patientNameField.placeholder = '⚠️ لطفاً نام خود را وارد کنید';
+                    setTimeout(() => {
+                        patientNameField.placeholder = originalPlaceholder;
+                    }, 3000);
+                }
+            }, 300);
+        } else {
+            console.warn('فیلد نام بیمار پیدا نشد');
+            // اگر فیلد پیدا نشد، اولین فیلد فرم را فوکوس کن
+            const firstInput = bookingSection.querySelector('input, select, textarea');
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }
+    }
+
+    // ========================================
+    // تابع اصلی نمایش فرم و فوکوس
+    // ========================================
     function showActionForms(element, slot_iso, status) {
         if (status === 'available') {
             // Remove 'selected' class from all other slots
@@ -206,9 +342,57 @@
             const slot_time = new Date(slot_iso).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
             hiddenSlotInput.value = slot_iso;
             formTimeSpans.forEach(span => span.textContent = slot_time);
+            
+            // نمایش فرم
             formContainer.style.display = 'block';
             formContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            // فوکوس روی فیلد نام بیمار
+            focusOnPatientName();
         }
+    }
+    
+    // ========================================
+    // اعتبارسنجی قبل از ارسال فرم
+    // ========================================
+    const actionForm = document.getElementById('action-form');
+    if (actionForm) {
+        actionForm.addEventListener('submit', function(e) {
+            const selectedSlot = document.getElementById('hidden-selected-slot').value;
+            if (!selectedSlot) {
+                e.preventDefault();
+                alert('لطفاً ابتدا یک ساعت را انتخاب کنید');
+                return false;
+            }
+            
+            // بررسی فیلدهای الزامی
+            const patientName = document.getElementById('id_patient_name')?.value;
+            const patientPhone = document.getElementById('id_patient_phone')?.value;
+            
+            if (!patientName || !patientName.trim()) {
+                e.preventDefault();
+                alert('لطفاً نام و نام خانوادگی را وارد کنید');
+                const nameField = document.getElementById('id_patient_name');
+                if (nameField) {
+                    nameField.focus();
+                    nameField.classList.add('highlight-field');
+                    setTimeout(() => nameField.classList.remove('highlight-field'), 500);
+                }
+                return false;
+            }
+            
+            if (!patientPhone || !patientPhone.trim()) {
+                e.preventDefault();
+                alert('لطفاً شماره همراه را وارد کنید');
+                const phoneField = document.getElementById('id_patient_phone');
+                if (phoneField) {
+                    phoneField.focus();
+                    phoneField.classList.add('highlight-field');
+                    setTimeout(() => phoneField.classList.remove('highlight-field'), 500);
+                }
+                return false;
+            }
+        });
     }
 </script>
 {% endblock %}

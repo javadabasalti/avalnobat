@@ -182,3 +182,28 @@ ROBOTS_USE_SITEMAP = True
 ROBOTS_SITEMAP_URLS = [
     ('sitemap.xml', None),
 ]
+
+
+import logging
+
+# تنظیمات لاگ برای نادیده گرفتن درخواست‌های خاص
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'filters': {
+        'ignore_well_known': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda record: '/.well-known/' not in record.getMessage(),
+        }
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'filters': ['ignore_well_known'],
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+}

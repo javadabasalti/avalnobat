@@ -6,13 +6,64 @@
 {% block content %}
 <div class="form-container">
     <h1 class="form-title">{{ page_title }}</h1>
-    <form method="post">
+    <form method="post" id="edit-expense-form">
         {% csrf_token %}
-        {{ form.as_p }}
+        
+        <div class="form-group">
+            <label for="id_description">شرح هزینه/پرداخت:</label>
+            {{ form.description }}
+            {% if form.description.errors %}
+                <div class="error">{{ form.description.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div class="form-group">
+            <label for="id_amount">مبلغ (به تومان):</label>
+            <input type="text" name="amount" id="id_amount" 
+                   value="{{ form.amount.value|default:''|floatformat:0|intcomma }}" 
+                   class="form-control" required>
+            {% if form.amount.errors %}
+                <div class="error">{{ form.amount.errors }}</div>
+            {% endif %}
+          
+        </div>
+        
         <div class="form-actions">
             <button type="submit" class="btn-submit">ذخیره تغییرات</button>
             <a href="{% url 'booking:secretary_payments' date=expense_date|date:'Y-m-d' %}" class="btn-secondary">انصراف</a>
         </div>
     </form>
 </div>
+
+<script>
+    // تبدیل اعداد فارسی/عربی به انگلیسی
+    function toEnglishNumbers(str) {
+        if (!str) return str;
+        const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        let result = String(str);
+        for (let i = 0; i < 10; i++) {
+            result = result.replace(new RegExp(persian[i], 'g'), i);
+            result = result.replace(new RegExp(arabic[i], 'g'), i);
+        }
+        return result;
+    }
+    
+    // قبل از ارسال فرم، کاماها را حذف کن
+    const form = document.getElementById('edit-expense-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            const amountInput = document.getElementById('id_amount');
+            if (amountInput) {
+                let value = toEnglishNumbers(amountInput.value);
+                value = value.replace(/,/g, '');  // حذف کاما
+                value = value.replace(/ /g, '');  // حذف فاصله
+                amountInput.value = value;
+                console.log('ارسال مقدار:', value);  // برای دیباگ
+            }
+        });
+    }
+</script>
+
+
 {% endblock %}

@@ -64,6 +64,48 @@
         border-radius: 5px;
         margin-bottom: 1rem;
     }
+    
+    /* استایل برای فیلدهای فرم */
+    form p {
+        margin-bottom: 15px;
+    }
+    
+    form label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+    }
+    
+    form input, form select, form textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    form input:focus, form select:focus, form textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+    }
+    
+    /* هایلایت فیلد در حال فوکوس */
+    .highlight-field {
+        border-color: #007bff !important;
+        box-shadow: 0 0 0 2px rgba(0,123,255,0.25) !important;
+    }
+    
+    @keyframes subtlePulse {
+        0% { background-color: #fff; }
+        50% { background-color: #e7f3ff; }
+        100% { background-color: #fff; }
+    }
+    
+    .field-focused {
+        animation: subtlePulse 0.5s ease;
+    }
 </style>
 
 {% load booking_filters %}
@@ -77,7 +119,7 @@
         <p class="error-message">{{ error }}</p>
     {% endif %}
 
-    <form method="post">
+    <form method="post" id="appointment-form">
         {% csrf_token %}
 
         <h3>۱. انتخاب ساعت</h3>
@@ -91,6 +133,13 @@
                 {% else %}
                     <div class="slot booked">
                         {{ slot.time|time:"H:i" }}
+                        {% if slot.status == 'pending' %}
+                            <small>(در انتظار پرداخت)</small>
+                        {% elif slot.status == 'confirmed_booked' %}
+                            <small>(رزرو شده)</small>
+                        {% elif slot.status == 'canceled' %}
+                            <small>(لغو شده)</small>
+                        {% endif %}
                     </div>
                 {% endif %}
             {% endfor %}
@@ -104,12 +153,143 @@
 </div>
 
 <script>
-    const slotsContainer = document.getElementById('time-slots-container');
-    slotsContainer.addEventListener('change', function(e) {
-        if (e.target.type === 'radio') {
-            slotsContainer.querySelectorAll('label.slot').forEach(label => label.classList.remove('selected'));
-            e.target.parentElement.classList.add('selected');
+    document.addEventListener('DOMContentLoaded', function() {
+        const slotsContainer = document.getElementById('time-slots-container');
+        const form = document.getElementById('appointment-form');
+        
+        // پیدا کردن فیلد "نام و نام خانوادگی"
+        // معمولاً فیلد patient_name در فرم وجود دارد
+        let patientNameField = null;
+        
+        // روش‌های مختلف برای پیدا کردن فیلد نام بیمار
+        // روش 1: با id
+        patientNameField = document.getElementById('id_patient_name');
+        
+        // روش 2: با name
+        if (!patientNameField) {
+            patientNameField = document.querySelector('input[name="patient_name"]');
         }
+        
+        // روش 3: با label متن (اگر فیلد دیگری نبود)
+        if (!patientNameField) {
+            const labels = document.querySelectorAll('label');
+            for (let label of labels) {
+                if (label.textContent.includes('نام') && label.textContent.includes('نام خانوادگی')) {
+                    const forAttr = label.getAttribute('for');
+                    if (forAttr) {
+                        patientNameField = document.getElementById(forAttr);
+                    }
+                    break;
+                }
+            }
+        }
+        
+        // روش 4: پیدا کردن اولین فیلد متنی در فرم (fallback)
+        if (!patientNameField) {
+            const textInputs = form.querySelectorAll('input[type="text"], input[type="tel"], input:not([type])');
+            for (let input of textInputs) {
+                if (input.name && (input.name.includes('name') || input.id.includes('name'))) {
+                    patientNameField = input;
+                    break;
+                }
+            }
+        }
+        
+        // ذخیره نام فیلد برای استفاده بعدی
+        console.log('فیلد نام بیمار پیدا شد:', patientNameField);
+        
+        // رویداد کلیک روی اسلات‌ها
+        slotsContainer.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                // تغییر کلاس selected
+                slotsContainer.querySelectorAll('label.slot').forEach(label => {
+                    label.classList.remove('selected');
+                });
+                e.target.parentElement.classList.add('selected');
+                
+                // فوکوس کردن روی فیلد نام بیمار
+                if (patientNameField) {
+                    // اسکرول به فیلد
+                    patientNameField.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                    
+                    // فوکوس کردن
+                    patientNameField.focus();
+                    
+                    // اضافه کردن کلاس برای هایلایت
+                    patientNameField.classList.add('field-focused');
+                    setTimeout(() => {
+                        patientNameField.classList.remove('field-focused');
+                    }, 500);
+                    
+                    // اگر فیلد خالی است، می‌توانیم placeholder را تغییر دهیم
+                    if (!patientNameField.value) {
+                        const originalPlaceholder = patientNameField.placeholder;
+                        patientNameField.placeholder = '⚠️ لطفاً نام خود را وارد کنید';
+                        setTimeout(() => {
+                            patientNameField.placeholder = originalPlaceholder;
+                        }, 3000);
+                    }
+                } else {
+                    console.warn('فیلد نام بیمار پیدا نشد');
+                    // اگر فیلد پیدا نشد، اولین فیلد ورودی فرم را فوکوس کن
+                    const firstInput = form.querySelector('input:not([type="hidden"]), select, textarea');
+                    if (firstInput) {
+                        firstInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        firstInput.focus();
+                    }
+                }
+            }
+        });
+        
+        // همچنین می‌توانیم برای کلیک روی اسلات (نه فقط رادیو) هم این کار را انجام دهیم
+        slotsContainer.addEventListener('click', function(e) {
+            const label = e.target.closest('label.slot');
+            if (label && label.classList.contains('available')) {
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio && !radio.checked) {
+                    radio.checked = true;
+                    // ایجاد رویداد change به صورت دستی
+                    const changeEvent = new Event('change', { bubbles: true });
+                    radio.dispatchEvent(changeEvent);
+                }
+            }
+        });
+        
+        // پیشگیری از ارسال فرم بدون انتخاب ساعت
+        form.addEventListener('submit', function(e) {
+            const selectedSlot = document.querySelector('input[name="selected_slot"]:checked');
+            if (!selectedSlot) {
+                e.preventDefault();
+                alert('لطفاً ابتدا یک ساعت را انتخاب کنید');
+                return false;
+            }
+        });
+        
+        // اگر کاربر قبلاً ساعتی انتخاب کرده بود (مثلاً در صورت خطا در فرم)
+        const selectedRadio = document.querySelector('input[name="selected_slot"]:checked');
+        if (selectedRadio) {
+            const parentLabel = selectedRadio.closest('label.slot');
+            if (parentLabel) {
+                parentLabel.classList.add('selected');
+                if (patientNameField) {
+                    patientNameField.focus();
+                }
+            }
+        }
+        
+        // اضافه کردن میانبر صفحه کلید (اختیاری)
+        // با فشردن کلید Enter بعد از انتخاب ساعت، فوکوس به فیلد نام می‌رود
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && document.activeElement === slotsContainer) {
+                e.preventDefault();
+                if (patientNameField) {
+                    patientNameField.focus();
+                }
+            }
+        });
     });
 </script>
 {% endblock %}
